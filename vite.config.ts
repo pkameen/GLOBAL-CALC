@@ -10,10 +10,15 @@ const pkg = JSON.parse(
 ) as { version?: string }
 
 export default defineConfig({
+  base: '/',
   plugins: [
     react(),
     tailwindcss(),
   ],
+  build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+  },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version || '0.0.0'),
   },

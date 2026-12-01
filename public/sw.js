@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'global-calc-shell-v2';
-const ASSET_CACHE = 'global-calc-assets-v2';
+const SHELL_CACHE = 'global-calc-shell-v3';
+const ASSET_CACHE = 'global-calc-assets-v3';
 
 const PRECACHE_URLS = [
   '/',
@@ -14,14 +14,24 @@ const PRECACHE_URLS = [
   '/icons/apple-touch-icon.png',
 ];
 
+function isHtmlResponse(response) {
+  const contentType = response.headers.get('content-type') || '';
+  return contentType.toLowerCase().includes('text/html');
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .catch(() => {
-        // Allow partial shell precaching on constrained networks
-      })
+    caches.open(SHELL_CACHE).then((cache) =>
+      Promise.allSettled(
+        PRECACHE_URLS.map(async (url) => {
+          const response = await fetch(url, { cache: 'no-cache' });
+          if (!response.ok) return;
+          const isHtmlUrl = url === '/' || url === '/index.html';
+          if (!isHtmlUrl && isHtmlResponse(response)) return;
+          await cache.put(url, response);
+        })
+      )
+    )
   );
 });
 
@@ -53,13 +63,14 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/sw.js') return;
 
   // Navigation requests: network-first with cached SPA shell fallback offline
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response && response.ok && isHtmlResponse(response)) {
             const copy = response.clone();
             caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy));
           }
@@ -94,7 +105,8 @@ self.addEventListener('fetch', (event) => {
         const cached = await cache.match(request);
         const networkPromise = fetch(request)
           .then((response) => {
-            if (response && response.ok) {
+            // Never cache 404/error responses or HTML fallback pages as static assets
+            if (response && response.ok && !isHtmlResponse(response)) {
               cache.put(request, response.clone());
             }
             return response;

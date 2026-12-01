@@ -60,7 +60,7 @@ export function usePWAStatus(): PWAStatus {
       window.location.reload();
     };
 
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && import.meta.env.PROD) {
       navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
 
       navigator.serviceWorker
@@ -94,7 +94,7 @@ export function usePWAStatus(): PWAStatus {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       window.removeEventListener('appinstalled', handleAppInstalled);
       displayQuery.removeEventListener?.('change', handleDisplayChange);
-      if ('serviceWorker' in navigator) {
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
         navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
       }
       if (registrationRef) {
