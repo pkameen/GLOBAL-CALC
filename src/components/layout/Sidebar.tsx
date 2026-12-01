@@ -14,9 +14,9 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  Compass,
 } from 'lucide-react';
 import { useSettings, type TranslationKey } from '../../features/settings';
+import { BrandLogo } from '../common/BrandLogo';
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -91,9 +91,7 @@ export const Sidebar = ({
               onClick={onCloseMobile}
               className="flex items-center gap-2.5 overflow-hidden group select-none"
             >
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#192536] to-[#101827] border border-[#D6B875]/45 flex items-center justify-center shrink-0 group-hover:border-[#D6B875] transition-colors">
-                  <Compass className="w-4 h-4 text-[#D6B875]" />
-                </div>
+                <BrandLogo className="w-9 h-9 rounded-xl border border-[#D6B875]/45 group-hover:border-[#D6B875] transition-colors shadow-xs" />
 
                 {(!isCollapsed || isMobileOpen) && (
                       <div className="min-w-0">

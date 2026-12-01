@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import {
-  Compass,
   Cloud,
   RefreshCw,
   CheckCircle2,
@@ -8,6 +7,7 @@ import {
   ExternalLink,
   Info,
 } from 'lucide-react';
+import { BrandLogo } from '../../components/common/BrandLogo';
 import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { historyService } from '../../services/firebaseService';
@@ -73,9 +73,7 @@ export const AboutGlobalCalc = () => {
           {/* Brand Header */}
           <div className="p-5 rounded-2xl bg-[#101827] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#192536]">
             <div className="flex items-start gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#192536] border border-[#D6B875]/40 flex items-center justify-center shrink-0">
-                <Compass className="w-6 h-6 text-[#D6B875]" />
-              </div>
+              <BrandLogo className="w-12 h-12 rounded-2xl border border-[#D6B875]/40 shadow-sm" />
               <div>
                 <h3 className="text-lg font-extrabold tracking-wider text-white uppercase">
                   GLOBAL CALC

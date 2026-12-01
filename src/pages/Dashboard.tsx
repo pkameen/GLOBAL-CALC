@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { centralHistoryService, type UnifiedHistoryRecord } from '../features/history';
 import { useSettings } from '../features/settings';
+import { BrandLogo } from '../components/common/BrandLogo';
 import {
-  Compass,
   Calculator,
   ArrowLeftRight,
   TrendingUp,
@@ -39,9 +39,7 @@ export const Dashboard = () => {
       {settings.appearance.showWelcomeBanner && (
         <div className="flex items-center justify-between gap-2.5 px-0.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#192536] to-[#101827] border border-[#D6B875]/35 flex items-center justify-center text-[#D6B875] shadow-xs shrink-0">
-              <Compass className="w-4 h-4" />
-            </div>
+            <BrandLogo className="w-8 h-8 rounded-xl border border-[#D6B875]/35 shadow-xs" />
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-extrabold text-[#101827] tracking-tight leading-tight truncate">
                 {t('app.name')}

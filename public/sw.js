@@ -1,11 +1,12 @@
-const SHELL_CACHE = 'global-calc-shell-v1';
-const ASSET_CACHE = 'global-calc-assets-v1';
+const SHELL_CACHE = 'global-calc-shell-v2';
+const ASSET_CACHE = 'global-calc-assets-v2';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/favicon.svg',
+  '/favicon.png',
+  '/icons/favicon-32.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-192-maskable.png',
@@ -83,7 +84,7 @@ self.addEventListener('fetch', (event) => {
   const isStaticAsset =
     url.pathname.startsWith('/assets/') ||
     url.pathname.startsWith('/icons/') ||
-    url.pathname === '/favicon.svg' ||
+    url.pathname === '/favicon.png' ||
     url.pathname === '/manifest.webmanifest' ||
     ['script', 'style', 'image', 'font'].includes(request.destination);
 

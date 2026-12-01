@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useSettings, type TranslationKey } from '../../features/settings';
 import { usePWAStatus } from '../../utils/pwa';
+import { BrandLogo } from '../common/BrandLogo';
 import {
   Menu,
   Search,
@@ -241,7 +242,7 @@ return (
                   </div>
 
         <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#101827] text-[#D6B875] text-[11px] font-bold tracking-wide select-none">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+          <BrandLogo className="w-4 h-4 rounded-md" alt="" />
           <span>GLOBAL CALC</span>
         </div>
       </div>

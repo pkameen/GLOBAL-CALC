@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { BrandLogo } from '../common/BrandLogo';
 import {
   Home,
   Calculator,
@@ -57,8 +58,11 @@ export const MainLayout = () => {
         </main>
 
         <footer className="hidden lg:flex mt-4 border-t border-[#E5E9F0] bg-white/80 py-2.5 px-6 items-center justify-between text-[11px] text-[#8392A7]">
-          <span className="font-semibold text-[#101827]">
-            GLOBAL CALC <span className="text-[#D6B875] font-medium">• Calculate Beyond Borders</span>
+          <span className="inline-flex items-center gap-2 font-semibold text-[#101827]">
+            <BrandLogo className="w-4 h-4 rounded-md" alt="" />
+            <span>
+              GLOBAL CALC <span className="text-[#D6B875] font-medium">• Calculate Beyond Borders</span>
+            </span>
           </span>
           <span>Decimal.js Precision Engine</span>
         </footer>
