@@ -37,7 +37,7 @@ export const MainLayout = () => {
   ];
 
   return (
-    <div className="min-h-dvh bg-[#F5F7FA] text-[#101827] flex overflow-x-clip antialiased">
+    <div className="gc-mobile-shell lg:min-h-dvh bg-[#F5F7FA] text-[#101827] flex overflow-x-clip antialiased">
       <Sidebar
         isCollapsed={isCollapsed}
         onToggleCollapse={handleToggleCollapse}
@@ -46,12 +46,12 @@ export const MainLayout = () => {
       />
 
       <div
-        className={`flex-1 flex flex-col min-w-0 transition-all duration-200 ease-out ${isCollapsed ? 'lg:pl-[72px]' : 'lg:pl-60'
+        className={`flex-1 flex flex-col min-w-0 min-h-0 h-full lg:h-auto transition-all duration-200 ease-out ${isCollapsed ? 'lg:pl-[72px]' : 'lg:pl-60'
           }`}
       >
         <Header onToggleMobileSidebar={() => setIsMobileOpen(true)} />
 
-        <main className="px-3 pt-2.5 pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:px-5 sm:pt-4 lg:px-6 lg:pt-4 lg:pb-4 max-w-6xl w-full mx-auto min-w-0">
+        <main className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain lg:flex-none lg:overflow-visible px-3 pt-2.5 pb-4 sm:px-5 sm:pt-4 lg:px-6 lg:pt-4 lg:pb-4 max-w-6xl w-full mx-auto min-w-0">
           <div key={location.pathname} className="animate-page-in">
             <Outlet />
           </div>
@@ -70,7 +70,7 @@ export const MainLayout = () => {
         {/* Mobile Bottom Navigation */}
         <nav
           aria-label="Mobile quick navigation"
-          className="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-[#E5E9F0] pl-[max(0.375rem,env(safe-area-inset-left))] pr-[max(0.375rem,env(safe-area-inset-right))] pt-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] grid grid-cols-5 items-center shadow-[0_-4px_20px_rgba(16,24,39,0.06)]"
+          className="shrink-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-[#E5E9F0] pl-[max(0.375rem,env(safe-area-inset-left,0px))] pr-[max(0.375rem,env(safe-area-inset-right,0px))] pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom,0px))] grid grid-cols-5 items-center shadow-[0_-4px_20px_rgba(16,24,39,0.06)]"
         >
           {mobileQuickNav.map((item) => {
             const Icon = item.icon;
@@ -81,41 +81,41 @@ export const MainLayout = () => {
                 end={item.to === '/'}
                 onClick={() => setIsMobileOpen(false)}
                 className={({ isActive }) =>
-                    `flex flex-col items-center justify-center min-h-[46px] py-1 rounded-xl text-[10px] font-semibold transition-all ${isActive
-                      ? 'text-[#101827]'
-                      : 'text-[#8392A7] hover:text-[#101827]'
-                    }`
-                  }
+                  `flex flex-col items-center justify-center min-h-[46px] py-1 rounded-xl text-[10px] leading-tight font-semibold transition-all ${isActive
+                    ? 'text-[#101827]'
+                    : 'text-[#8392A7] hover:text-[#101827]'
+                  }`
+                }
               >
                 {({ isActive }) => (
                   <>
-                < div
-              className = {`px-3 py-0.5 rounded-full transition-colors mb-0.5 ${isActive ? 'bg-[#101827] text-[#D6B875]' : ''
-                }`
-            }
+                    <div
+                      className={`px-3 py-0.5 rounded-full transition-colors mb-0.5 ${isActive ? 'bg-[#101827] text-[#D6B875]' : ''
+                        }`}
                     >
-        <Icon className="w-4 h-4" />
-      </div>
-      <span className={isActive ? 'font-bold' : ''}>{item.label}</span>
-    </>
-  )
-}
-              </NavLink >
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className={`leading-none truncate max-w-full ${isActive ? 'font-bold' : ''}`}>
+                      {item.label}
+                    </span>
+                  </>
+                )}
+              </NavLink>
             );
           })}
 
-<button
-  type="button"
-  onClick={() => setIsMobileOpen(true)}
-  className="flex flex-col items-center justify-center min-h-[46px] py-1 rounded-xl text-[10px] font-semibold text-[#8392A7] hover:text-[#101827] transition-colors"
-  aria-label="Open all modules menu"
->
-  <div className="px-3 py-0.5 rounded-full mb-0.5">
-    <Menu className="w-4 h-4" />
-  </div>
-  <span>More</span>
-</button>
-        </nav >
+          <button
+            type="button"
+            onClick={() => setIsMobileOpen(true)}
+            className="flex flex-col items-center justify-center min-h-[46px] py-1 rounded-xl text-[10px] leading-tight font-semibold text-[#8392A7] hover:text-[#101827] transition-colors"
+            aria-label="Open all modules menu"
+          >
+            <div className="px-3 py-0.5 rounded-full mb-0.5">
+              <Menu className="w-4 h-4" />
+            </div>
+            <span className="leading-none truncate max-w-full">More</span>
+          </button>
+        </nav>
       </div >
     </div >
   );

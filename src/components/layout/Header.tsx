@@ -100,7 +100,8 @@ item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
   );
 
 return (
-      <header className="sticky top-0 z-30 min-h-14 sm:min-h-16 pt-[env(safe-area-inset-top)] bg-white/95 backdrop-blur-md border-b border-[#E5E9F0] px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2 transition-colors">
+      <header className="shrink-0 sticky top-0 z-30 pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] bg-white/95 backdrop-blur-md border-b border-[#E5E9F0] transition-colors">
+        <div className="h-14 sm:h-16 px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2">
         {/* Left: Hamburger & Page Title */}
         <div className="flex items-center gap-2.5 min-w-0">
           <button
@@ -186,7 +187,7 @@ return (
             </div>
 
               {isSearchOpen && (
-                <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[3.75rem] sm:top-full sm:mt-2 sm:w-72 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl border border-[#E5E9F0] shadow-fintech-hover py-2 z-50 animate-modal-in">
+                <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[calc(3.75rem+env(safe-area-inset-top,0px))] sm:top-full sm:mt-2 sm:w-72 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl border border-[#E5E9F0] shadow-fintech-hover py-2 z-50 animate-modal-in">
                   <div className="sm:hidden px-3 pb-2 border-b border-[#F0F3F7]">
                     <input
                       type="text"
@@ -246,6 +247,7 @@ return (
           <span>GLOBAL CALC</span>
         </div>
       </div>
+    </div>
   </header>
 );
 };

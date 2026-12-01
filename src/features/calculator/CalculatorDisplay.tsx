@@ -163,7 +163,7 @@ export const CalculatorDisplay = ({
                 aria-label={`Open calculation history (${historyCount} items)`}
               >
                 <HistoryIcon className="w-3.5 h-3.5 text-[#D6B875]" />
-                <span className="hidden min-[380px]:inline">History</span>
+                <span className="hidden min-[420px]:inline">History</span>
                 {historyCount > 0 && (
                     <span className="px-1.5 py-0.2 rounded-full bg-[#101827] text-[10px] font-bold text-[#10B981] tabular-nums">
                       {historyCount}

@@ -82,7 +82,7 @@ return (
     aria-label="Calculator History"
   >
         <div
-          className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E9F0] shadow-2xl overflow-hidden flex flex-col max-h-[82vh] animate-modal-in"
+          className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E9F0] shadow-2xl overflow-hidden flex flex-col max-h-[82vh] pb-[env(safe-area-inset-bottom,0px)] sm:pb-0 animate-modal-in"
           onClick={(e) => e.stopPropagation()}
         >
               {/* Modal Header */}

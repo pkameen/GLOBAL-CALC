@@ -32,45 +32,54 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-width: 320px;
+    width: 100%;
+    background-color: #F5F7FA;
+    color: #101827;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a,
+  label,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
-html,
-body {
-  margin: 0;
-  min-width: 320px;
-  width: 100%;
-  background-color: #F5F7FA;
-  color: #101827;
-  overflow-x: clip;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  touch-action: pan-x pan-y;
-  overscroll-behavior-y: contain;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button,
-a,
-label,
-input,
-select,
-textarea,
-[role="button"] {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+/* Mobile & tablet app-shell height with 100vh fallback and dynamic 100dvh */
+@media (max-width: 1023px) {
+  .gc-mobile-shell {
+    height: 100vh;
+    height: 100dvh;
+  }
 }
 
 /* Prevent automatic browser zoom on iOS/iPadOS/Android when focusing form fields */
@@ -88,10 +97,6 @@ textarea,
   textarea.text-\[11px\] {
     font-size: 16px !important;
   }
-}
-
-button {
-  cursor: pointer;
 }
 
 .tabular-nums {
@@ -225,8 +230,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb {
 
 /* Compact vs Comfortable Density */
 html[data-density="compact"] main {
-  padding-top: 1rem !important;
-  padding-bottom: 1rem !important;
+  padding-top: 0.75rem !important;
+}
+
+@media (min-width: 1024px) {
+  html[data-density="compact"] main {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
 }
 
 html[data-density="compact"] .gc-card-body {

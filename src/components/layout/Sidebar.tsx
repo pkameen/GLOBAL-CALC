@@ -79,7 +79,7 @@ export const Sidebar = ({
       )}
 
       <aside
-          className = {`fixed top-0 bottom-0 left-0 z-50 bg-[#101827] text-white flex flex-col transition-all duration-200 ease-out border-r border-[#192536] shadow-xl ${isMobileOpen
+          className = {`fixed top-0 bottom-0 left-0 z-50 bg-[#101827] text-white flex flex-col pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] lg:pt-0 lg:pb-0 lg:pl-0 transition-all duration-200 ease-out border-r border-[#192536] shadow-xl ${isMobileOpen
               ? 'translate-x-0 w-64'
               : '-translate-x-full lg:translate-x-0'
         } ${isCollapsed ? 'lg:w-[72px]' : 'lg:w-60'}`}

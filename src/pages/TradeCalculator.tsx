@@ -370,7 +370,7 @@ export const TradeCalculator: React.FC = () => {
             </div>
 
                 {/* Live Sticky Summary Dock for Mobile & Tablet */}
-                <div className="sticky top-[3.65rem] sm:top-[4.15rem] z-20 lg:hidden bg-[#101827]/95 backdrop-blur-md text-white rounded-2xl border border-[#24344B] px-3.5 py-2.5 shadow-lg flex items-center justify-between gap-2">
+                <div className="sticky top-0 z-20 lg:hidden bg-[#101827]/95 backdrop-blur-md text-white rounded-2xl border border-[#24344B] px-3.5 py-2.5 shadow-lg flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="min-w-0">
                       <span className="text-[9px] font-bold uppercase tracking-wider text-[#8392A7] block">

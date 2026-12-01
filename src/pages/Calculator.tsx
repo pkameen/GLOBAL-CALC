@@ -42,7 +42,7 @@ export const Calculator = () => {
   const previousResult = history[0]?.result ?? null;
 
   const wrapperClass = isFullscreen
-    ? 'fixed inset-0 z-[60] bg-[#F5F7FA] p-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto flex items-start sm:items-center justify-center'
+    ? 'fixed inset-0 z-[60] bg-[#F5F7FA] p-2.5 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pl-[max(0.625rem,env(safe-area-inset-left,0px))] pr-[max(0.625rem,env(safe-area-inset-right,0px))] sm:p-6 overflow-y-auto flex items-start sm:items-center justify-center'
     : 'w-full mx-auto';
 
   const layoutClass = 'w-full max-w-[400px] sm:max-w-[420px] mx-auto space-y-2.5 transition-all';
